@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jerusalém: A Cidade Eterna</title>
+
+  <style>
+    /* ==========================================================================
+       1. VARIÁVEIS E CONFIGURAÇÕES GERAIS (PALETA VIBRANTE VERMELHO E AMARELO)
+       ========================================================================== */
+    :root {
+      --vermelho-principal: #d32f2f;
+      --vermelho-escuro: #9a0007;
+      --amarelo-vibrante: #fbc02d;
+      --amarelo-claro: #fff8e1;
+      --fundo-pagina: #fffdf5;
+      --fundo-card: #ffffff;
+      --texto-principal: #212121;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: var(--fundo-pagina);
+      color: var(--texto-principal);
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 12pt;
+      line-height: 1.5;
+      margin: 0;
+      padding: 0;
+    }
+
+    /* Barra de progresso de leitura no topo */
+    #barra-progresso {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 6px;
+      background: linear-gradient(90deg, var(--amarelo-vibrante), var(--vermelho-principal));
+      width: 0%;
+      z-index: 9999;
+      transition: width 0.1s ease-out;
+    }
+
+    /* ==========================================================================
+       2. CABEÇALHO E MENU SUPERIOR
+       ========================================================================== */
+    header {
+      background: linear-gradient(135deg, var(--vermelho-principal), var(--vermelho-escuro));
+      color: #ffffff;
+      padding: 30px 20px 20px;
+      text-align: center;
+      border-bottom: 5px solid var(--amarelo-vibrante);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    }
+
+    header h1 {
+      margin: 0 0 10px 0;
+      font-size: 2.2rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.4);
+    }
+
+    header .subtitulo {
+      margin: 0 auto 20px;
+      max-width: 750px;
+      font-size: 1.05rem;
+      color: var(--amarelo-claro);
+      text-align: center;
+      text-indent: 0;
+    }
+
+    nav {
+      background-color: rgba(0, 0, 0, 0.15);
+      padding: 12px;
+      border-radius: 12px;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    nav ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
+
+    .btn-menu {
+      display: inline-block;
+      background: linear-gradient(180deg, #ffd54f, var(--amarelo-vibrante));
+      color: var(--vermelho-escuro);
+      padding: 12px 24px;
+      text-decoration: none;
+      border-radius: 30px;
+      font-weight: bold;
+      font-size: 1rem;
+      border: 2px solid #ffffff;
+      box-shadow: 0 4px 0 var(--vermelho-escuro);
+      transition: all 0.2s ease;
+      cursor: pointer;
+    }
+
+    .btn-menu:hover {
+      background: #ffffff;
+      color: var(--vermelho-principal);
+      transform: translateY(-3px);
+      box-shadow: 0 6px 0 var(--vermelho-escuro);
+    }
+
+    .btn-menu:active {
+      transform: translateY(2px);
+      box-shadow: 0 2px 0 var(--vermelho-escuro);
+    }
+
+    /* ==========================================================================
+       3. LAYOUT PRINCIPAL: BARRA LATERAL (ASIDE) + CONTEÚDO (MAIN)
+       ========================================================================== */
+    .container-layout {
+      display: flex;
+      max-width: 1280px;
+      margin: 30px auto;
+      padding: 0 20px;
+      gap: 25px;
+      align-items: flex-start;
+    }
+
+    aside {
+      flex: 0 0 290px;
+      position: sticky;
+      top: 20px;
+      background-color: var(--fundo-card);
+      border: 2px solid var(--vermelho-principal);
+      border-top: 8px solid var(--amarelo-vibrante);
+      border-radius: 12px;
+      padding: 20px;
+      box-shadow: 0 6px 15px rgba(211, 47, 47, 0.12);
+    }
+
+    aside h3 {
+      color: var(--vermelho-principal);
+      margin-top: 0;
+      font-size: 1.1rem;
+      text-align: center;
+      border-bottom: 2px solid var(--amarelo-vibrante);
+      padding-bottom: 8px;
+      text-transform: uppercase;
+    }
+
+    .widget-aside {
+      background-color: var(--amarelo-claro);
+      border: 1px dashed var(--vermelho-principal);
+      border-radius: 8px;
+      padding: 14px;
+      margin-bottom: 18px;
+      text-align: center;
+    }
+
+    .widget-aside:last-child {
+      margin-bottom: 0;
+    }
+
+    .widget-aside p {
+      text-indent: 0;
+      text-align: center;
+      font-size: 0.95rem;
+      margin: 0 0 10px 0;
+    }
+
+    .btn-secundario {
+      background-color: var(--vermelho-principal);
+      color: #ffffff;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 20px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background 0.3s;
+      font-size: 0.9rem;
+    }
+
+    .btn-secundario:hover {
+      background-color: var(--vermelho-escuro);
+    }
+
+    /* ==========================================================================
+       4. CONTEÚDO PRINCIPAL E FORMATAÇÃO DE TEXTO
+       ========================================================================== */
+    main {
+      flex: 1;
+      min-width: 0;
+    }
+
+    section {
+      background-color: var(--fundo-card);
+      padding: 35px;
+      margin-bottom: 30px;
+      border-radius: 12px;
+      border: 1px solid #f0d0d0;
+      border-left: 6px solid var(--vermelho-principal);
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.06);
+    }
+
+    h2 {
+      color: var(--vermelho-principal);
+      text-align: left;
+      font-size: 1.6rem;
+      text-transform: uppercase;
+      border-bottom: 3px solid var(--amarelo-vibrante);
+      padding-bottom: 8px;
+      margin-top: 0;
+    }
+
+    h3 {
+      color: var(--vermelho-escuro);
+      text-align: left;
+      font-size: 1.25rem;
+      margin-top: 25px;
+    }
+
+    main p {
+      text-align: justify;
+      text-indent: 1.25cm;
+      margin-bottom: 14px;
+    }
+
+    img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      margin: 20px auto;
+      border-radius: 10px;
+      border: 3px solid var(--amarelo-vibrante);
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+      transition: transform 0.3s ease;
+    }
+
+    img:hover {
+      transform: scale(1.01);
+    }
+
+    main ul {
+      padding-left: 25px;
+    }
+
+    main li {
+      margin-bottom: 12px;
+      text-align: justify;
+    }
+
+    .campo-busca {
+      width: 100%;
+      padding: 12px 16px;
+      margin: 15px 0 25px;
+      border: 2px solid var(--vermelho-principal);
+      border-radius: 25px;
+      font-size: 1rem;
+      outline: none;
+      background-color: var(--amarelo-claro);
+    }
+
+    .campo-busca:focus {
+      background-color: #ffffff;
+      box-shadow: 0 0 8px rgba(251, 192, 45, 0.8);
+    }
+
+    hr {
+      border: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--vermelho-principal), var(--amarelo-vibrante), transparent);
+      margin: 30px 0;
+    }
+
+    /* ==========================================================================
+       5. RODAPÉ (FOOTER)
+       ========================================================================== */
+    footer {
+      background: linear-gradient(135deg, #1f1f1f, #2c0b0e);
+      color: #ffffff;
+      padding: 40px 20px 25px;
+      border-top: 6px solid var(--amarelo-vibrante);
+      margin-top: 40px;
+    }
+
+    .footer-grid {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 25px;
+    }
+
+    .footer-coluna h4 {
+      color: var(--amarelo-vibrante);
+      text-transform: uppercase;
+      font-size: 1.05rem;
+      border-bottom: 2px solid var(--vermelho-principal);
+      padding-bottom: 8px;
+      margin-top: 0;
+    }
+
+    .footer-coluna ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .footer-coluna li {
+      margin-bottom: 10px;
+      font-size: 0.95rem;
+      line-height: 1.4;
+      text-align: left;
+    }
+
+    .footer-coluna a {
+      color: #ffd54f;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    .footer-coluna a:hover {
+      color: #ffffff;
+      text-decoration: underline;
+    }
+
+    .footer-base {
+      max-width: 1200px;
+      margin: 30px auto 0;
+      padding-top: 20px;
+      border-top: 1px solid rgba(255, 255, 255, 0.2);
+      text-align: center;
+    }
+
+    .footer-base p {
+      text-align: center;
+      text-indent: 0;
+      margin: 10px 0 0;
+    }
+
+    #btn-topo-flutuante {
+      position: fixed;
+      bottom: 25px;
+      right: 25px;
+      display: none;
+      z-index: 999;
+    }
+
+    @media (max-width: 900px) {
+      .container-layout {
+        flex-direction: column;
+      }
+
+      aside {
+        position: static;
+        width: 100%;
+        flex: none;
+      }
+
+      section {
+        padding: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Barra de progresso de leitura -->
+  <div id="barra-progresso"></div>
+
+  <!-- CABEÇALHO -->
+  <header id="topo">
+    <h1>Jerusalém: Entre Muralhas e Tradições</h1>
+    <p class="subtitulo">
+      Situada entre o passado e o presente, Jerusalém é uma das cidades mais antigas e fascinantes do mundo, conhecida por suas construções de pedra dourada e ruas cheias de vida.
+    </p>
+
+    <nav aria-label="Menu Principal">
+      <ul>
+        <li><a href="#historia" class="btn-menu">História</a></li>
+        <li><a href="#cultura" class="btn-menu">Cultura</a></li>
+        <li><a href="#pontos-turisticos" class="btn-menu">Pontos Turísticos</a></li>
+        <li><a href="#contatos-jerusalem" class="btn-menu">Contatos Úteis</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- LAYOUT PRINCIPAL -->
+  <div class="container-layout">
+
+    <!-- BARRA LATERAL (ASIDE) -->
+    <aside aria-label="Painel Interativo Lateral">
+      <div class="widget-aside">
+        <h3>Você Sabia?</h3>
+        <p id="texto-curiosidade">Clique no botão abaixo para descobrir um fato histórico sobre Jerusalém!</p>
+        <button type="button" class="btn-secundario" onclick="gerarCuriosidade()">Nova Curiosidade</button>
+      </div>
+
+      <div class="widget-aside">
+        <h3>Horário em Jerusalém</h3>
+        <p id="relogio-jerusalem" style="font-weight: bold; color: var(--vermelho-escuro); margin-bottom: 0;">Sincronizando...</p>
+      </div>
+    </aside>
+
+    <!-- CONTEÚDO PRINCIPAL -->
+    <main id="conteudo-principal">
+
+      <!-- SEÇÃO 1: HISTÓRIA -->
+      <section id="historia">
+        <h2>História</h2>
+        <img src="https://i.ibb.co/PswqHX75/IMG-598269c4-8dc0-47bb-aa0d-ec44d644b6e2.jpg" alt="Vista panorâmica histórica de Jerusalém">
+        
+        <p>Com uma trajetória ininterrupta que ultrapassa cinco milênios, Jerusalém figura entre as cidades continuamente habitadas mais antigas do planeta, tendo suas raízes mais remotas datadas da Idade do Bronze, por volta de 3.500 a.C., quando pequenos grupos nômades estabeleceram um assentamento permanente na colina de Ofel devido à proximidade estratégica com a fonte de Giom, a única nascente natural de água doce em meio às montanhas áridas da Judeia.</p>
+
+        <p>Durante os séculos seguintes, a povoação cresceu fortificada pelos jebuseus, um povo de origem cananeia que construiu muralhas espessas e galerias subterrâneas engenhosas para proteger o acesso à água, aparecendo nos arquivos diplomáticos do Antigo Egito, como nas Cartas de Amarna do século XIV a.C., sob o nome de Urusalim, expressão semítica frequentemente traduzida como Fundação da Paz.</p>
+
+        <p>Na narrativa bíblica, a cidade surge inicialmente associada à antiga Salém governada pelo rei e sacerdote Melquisedeque na época do patriarca Abraão, mas atinge seu ponto de virada decisivo por volta do ano 1.000 a.C., quando o Rei Davi, após unificar as doze tribos de Israel, conquista a cidadela fortificada dos jebuseus, transfere para lá a Arca da Aliança e declara Jerusalém a capital política, administrativa e espiritual de seu reino.</p>
+
+        <p>Seu filho e sucessor, o Rei Salomão, deu continuidade a essa consolidação ao expandir a área urbana em direção ao norte e erguer no topo do Monte Moriá o grandioso Primeiro Templo, uma estrutura monumental construída com pedras lavradas, ouro e madeira de cedro importada do Líbano que transformou a cidade no centro absoluto da vida nacional e religiosa da região.</p>
+
+        <p>Após a morte de Salomão e a divisão da monarquia entre o Reino de Israel ao norte e o Reino de Judá ao sul, Jerusalém permaneceu como a capital da dinastia davídica em Judá, enfrentando constantes ameaças geopolíticas das superpotências da Mesopotâmia e resistindo de forma notável ao cerco imposto pelo poderoso exército assírio do rei Senaqueribe em 701 a.C., episódio em que o rei Ezequias mandou escavar um túnel subterrâneo de mais de quinhentos metros na rocha sólida para desviar as águas da fonte de Giom para dentro dos muros da cidade.</p>
+
+        <p>O período de autonomia chegou a um fim trágico em 586 a.C., ano em que as tropas do Império Neobabilônico, comandadas pelo rei Nabucodonosor II, romperam as defesas após um longo cerco, saquearam os tesouros reais, incendiaram os palácios, reduziram o Primeiro Templo a ruínas e deportaram a elite intelectual, artesanal e religiosa da população para o cativeiro na Babilônia.</p>
+
+        <p>Essa fase de exílio durou até 539 a.C., quando o imperador persa Ciro, o Grande, derrotou os babilônios e promulgou um edito histórico permitindo que os povos deslocados retornassem às suas terras de origem e reconstruíssem seus centros culturais, possibilitando que líderes como Zorobabel, o sacerdote Esdras e o governador Neemias reerguessem o Segundo Templo e restaurassem as muralhas defensivas da cidade sob a proteção do Império Aquemênida.</p>
+
+        <p>Nos séculos posteriores, Jerusalém passou a integrar as rotas do mundo clássico após as fulminantes campanhas militares de Alexandre, o Grande, no século IV a.C., mergulhando na esfera da cultura helenística que trouxe a língua grega, ginásios e novos costumes urbanos, mas que também provocou profundos atritos culturais e religiosos quando os governantes selêucidas tentaram suprimir as tradições locais, desencadeando a Revolta dos Macabeus e o estabelecimento da dinastia independente dos asmoneus.</p>
+
+        <p>Essa independência durou até 63 a.C., quando o general romano Pompeu interveio nas disputas internas da região e anexou Jerusalém à esfera de influência da República Romana, abrindo caminho para o reinado de Herodes, o Grande, um governante cliente de Roma conhecido por seus megaprojetos arquitetônicos que transformaram radicalmente a fisionomia da cidade através da construção de fortalezas como a Torre de Davi, aquedutos, teatros e a colossal ampliação da esplanada do Monte do Templo, sustentada por muros gigantescos cujos blocos de pedra ainda hoje formam o Muro das Lamentações.</p>
+
+        <p>É exatamente nesse cenário cosmopolita do século I d.C., marcado pela presença de legiões romanas, cobradores de impostos, comerciantes de todo o Mediterrâneo e multidões de peregrinos, que se desenrolam os relatos fundamentais do Novo Testamento, incluindo os ensinamentos de Jesus Cristo no pátio do Templo, a Última Ceia no Monte Sião, o julgamento perante o governador Pôncio Pilatos e a crucificação no Gólgota.</p>
+
+        <p>As crescentes tensões sociais, econômicas e políticas contra o domínio imperial culminaram na eclosão da Grande Revolta Judaica em 66 d.C., conflito sangrento que terminou de forma devastadora no ano 70 d.C., quando o futuro imperador romano Tito comandou quatro legiões para sitiar, invadir e incendiar completamente Jerusalém, destruindo o Segundo Templo e levando seus objetos sagrados como troféus de guerra para Roma, fato eternizado nos relevos do Arco de Tito.</p>
+
+        <p>Sessenta e dois anos depois, após sufocar uma nova rebelião liderada por Simão Bar Kokhba, o imperador Adriano ordenou o arrasamento completo das ruínas restantes e fundou sobre o local uma nova cidade romana pagã batizada de Aelia Capitolina, remodelada com ruas em padrão quadriculado típicas dos acampamentos romanos, como o antigo Cardo Maximus, e proibiu a permanência dos antigos moradores.</p>
+
+        <p>Uma nova reviravolta histórica ocorreu no século IV d.C., quando o imperador Constantino legalizou o cristianismo no Império Romano e enviou sua mãe, a imperatriz Helena, em peregrinação à Terra Santa, dando início à era bizantina, período de grande prosperidade e intenso fervor arquitetônico marcado pela construção da imponente Igreja do Santo Sepulcro e de dezenas de mosteiros e hospícios para viajantes vindos de toda a Europa e do Oriente.</p>
+
+        <p>Na Idade Média, a posição estratégica e o simbolismo de Jerusalém colocaram-na no centro dos grandes embates entre o Oriente e o Ocidente: em 638 d.C., a cidade foi conquistada de forma pacífica pelo califa Omar ibn al-Khattab, integrando-se ao califado islâmico que, sob a dinastia omíada, ergueu na esplanada central duas obras-primas da arquitetura mundial, o Domo da Rocha com sua cúpula dourada octogonal e a Mesquita de Al-Aqsa.</p>
+
+        <p>Quatro séculos mais tarde, em 1099, os exércitos europeus da Primeira Cruzada romperam as defesas após um cerco brutal e fundaram o Reino Latino de Jerusalém, governando a região por quase nove décadas até que o sultão curdo Saladino derrotou as forças cruzadas e reconquistou a cidade em 1187, restaurando o domínio muçulmano que prosseguiu sob o sultanato dos mamelucos do Egito, responsáveis por enriquecer a paisagem urbana com madraçais, fontes públicas e mercados cobertos.</p>
+
+        <p>Em 1517, Jerusalém foi incorporada sem resistência ao vasto Império Otomano, iniciando um período de quatrocentos anos de administração turca que atingiu seu auge cultural e arquitetônico durante o reinado do sultão Solimão, o Magnífico, na década de 1530, quando engenheiros imperiais reconstruíram por completo os quatro quilômetros de muralhas de pedra calcária dourada, torres de vigilância e sete portões monumentais que até hoje delimitam a famosa Cidade Velha e dividem seu interior em quatro bairros tradicionais.</p>
+
+        <p>Ao longo do século XIX, o declínio gradual do poder otomano coincidiu com a chegada de arqueólogos, cartógrafos, cônsules europeus e novos imigrantes, impulsionando a construção dos primeiros bairros residenciais fora das muralhas antigas e modernizando as ligações ferroviárias e comerciais com o litoral do Mediterrâneo.</p>
+
+        <p>Com o colapso do Império Otomano ao final da Primeira Guerra Mundial, as forças britânicas lideradas pelo general Edmund Allenby entraram na cidade em dezembro de 1917, dando início ao período do Mandato Britânico da Palestina, que durou até 1948 e foi marcado por intenso crescimento urbano, planejamento arquitetônico regulamentado — incluindo a lei que exige que todas as fachadas sejam revestidas com a tradicional pedra de Jerusalém — e profundas transformações geopolíticas que redefiniram a região na segunda metade do século XX.</p>
+
+        <p>Hoje, Jerusalém ergue-se como uma metrópole vibrante onde a modernidade convive lado a lado com um subsolo arqueológico inigualável, preservando intactas, sob suas ruas de pedra polida pelos séculos, as fundações cananeias, as galerias subterrâneas dos reis de Judá, as escadarias monumentais de Herodes, as colunas do império de Adriano, os mosaicos bizantinos e as fortalezas medievais que testemunharam o curso inteiro da história humana.</p>
+      </section>
+
+      <!-- SEÇÃO 2: CULTURA -->
+      <section id="cultura">
+        <h2>Cultura</h2>
+        <img src="https://i.ibb.co/Z1KszQ7T/16164561-simbolos-da-religiao-judaica-tradicao-da-cultura-de-israel-vetor.jpg" alt="Símbolos culturais e históricos de Jerusalém">
+        
+        <p>A cultura de Jerusalém é indissociável de sua dimensão sagrada, configurando um tecido social onde práticas litúrgicas, tradições escriturais e manifestações devocionais milenares moldam diretamente o cotidiano, o calendário e a estética do espaço público. Ao longo dos séculos, a convergência histórica entre judaísmo, cristianismo e islamismo gerou um repertório singular de costumes imateriais, cantos rituais, vestimentas tradicionais e celebrações comunitárias que transformam a própria cidade em um organismo vivo de memória espiritual e expressão cultural.</p>
+
+        <article>
+          <ul>
+            <li><strong>A Leitura da Torá e o Bar Mitzvá no Muro das Lamentações:</strong> Constitui uma das mais emblemáticas tradições da cultura judaica hierosolimitana, na qual os pergaminhos manuscritos da Torá são retirados das arcas sagradas em meio a cânticos litúrgicos e danças circulares para celebrar a maioridade religiosa dos jovens diante dos blocos herodianos remanescentes do Segundo Templo.</li>
+            <li><strong>A Observância do Shabat:</strong> Representa o marco temporal que rege a dinâmica social semanal da cidade desde a Antiguidade, iniciando-se ao pôr do sol das sextas-feiras com o acendimento de velas, a bênção do vinho (Kidush) e do pão trançado (Chalá), momento em que o comércio cessa e o espaço urbano mergulha em recolhimento familiar e comunitário.</li>
+            <li><strong>O Adhan (Chamado Islâmico à Oração):</strong> Integra a paisagem sonora histórica de Jerusalém desde o século VII, quando a voz dos muezins ecoa cinco vezes ao dia a partir dos minaretes da Esplanada das Mesquitas, articulando a recitação melódica do Alcorão ao ritmo cotidiano dos moradores e comerciantes da Cidade Velha.</li>
+            <li><strong>As Procissões Litúrgicas e Cantos Orientais Cristãos:</strong> Refletem a herança bizantina e medieval das comunidades cristãs locais — como gregos ortodoxos, armênios, siríacos e franciscanos —, expressa em procissões solenes com incenso, sinos e hinos polifônicos ancestrais percorridos ao longo da Via Dolorosa e no interior da Basílica do Santo Sepulcro.</li>
+            <li><strong>A Caligrafia Árabe e a Arte Anicônica:</strong> Manifesta-se como uma das mais refinadas expressões estéticas da cultura islâmica na cidade, substituindo representações figurativas por inscrições monumentais de versículos corânicos em escrita cúfica e mosaicos geométricos que revestem as fachadas históricas desde o período omíada.</li>
+            <li><strong>O Uso de Vestimentas Tradicionais e Rituais:</strong> Evidencia a identidade cultural e a filiação histórica dos diferentes grupos residentes na urbe, observada no uso cotidiano do talit (xale de oração) e dos filactérios (tefilin) na tradição judaica, nos hábitos monásticos das ordens cristãs orientais e nas túnicas e véus tradicionais da herança levantina islâmica.</li>
+          </ul>
+        </article>
+      </section>
+
+      <!-- SEÇÃO 3: PONTOS TURÍSTICOS -->
+      <section id="pontos-turisticos">
+        <h2>Pontos Turísticos</h2>
+
+        <input type="text" id="filtro-turismo" class="campo-busca" onkeyup="filtrarPontosTuristicos()" placeholder="Digite aqui para filtrar um ponto turístico (ex: Muro, Domo, Mercado)...">
+
+        <div id="lista-artigos-turisticos">
+          <article class="card-turistico">
+            <h3>Cidade Velha e suas Muralhas</h3>
+            <img src="https://i.ibb.co/5h0KVMnY/IMG-72f1c0c1-1829-48d6-858f-7cdaba034443.jpg" alt="Cidade Velha de Jerusalém e suas muralhas históricas">
+            <p>Reconhecida desde 1981 como Patrimônio Mundial pela UNESCO, a Cidade Velha ocupa uma área murada de aproximadamente 0,9 quilômetro quadrado que concentra mais de duzentos monumentos históricos catalogados. Embora suas fundações remontem à Antiguidade, as imponentes muralhas atuais — com cerca de quatro quilômetros de extensão, doze metros de altura média e sete portões abertos ao público, como o Portão de Damasco e o Portão de Jafa — foram reconstruídas entre 1537 e 1541 por ordem do sultão otomano Solimão, o Magnífico, preservando no interior de seu traçado quatro bairros históricos distintos: Armênio, Cristão, Judaico e Muçulmano.</p>
+            <hr>
+          </article>
+
+          <article class="card-turistico">
+            <h3>Muro das Lamentações (Kotel)</h3>
+            <img src="https://i.ibb.co/fdgZ03Zg/IMG-a44d7dab-8be8-44bf-985f-016b5c224597.jpg" alt="Muro das Lamentações em Jerusalém">
+            <p>Situado na base ocidental do Monte do Templo, este monumento constitui o segmento exposto mais emblemático da colossal muralha de contenção erguida por volta de 19 a.C. pelo rei Herodes, o Grande, durante o projeto de ampliação da esplanada do Segundo Templo. Composto originalmente por cerca de 488 metros de extensão de blocos maciços de pedra calcária lavrada sem argamassa — dos quais aproximadamente 57 metros permanecem visíveis na praça principal, enquanto o restante segue preservado em galerias arqueológicas subterrâneas —, o local sobreviveu à destruição romana comandada pelo general Tito em 70 d.C. e consolidou-se ao longo dos séculos como o principal espaço de peregrinação e oração da tradição judaica.</p>
+            <hr>
+          </article>
+
+          <article class="card-turistico">
+            <h3>Domo da Rocha e Esplanada das Mesquitas</h3>
+            <img src="https://i.ibb.co/XrSbN6Hc/IMG-c920a14a-d1de-47fe-be66-6e103de0a2fd.jpg" alt="Domo da Rocha com sua cúpula dourada">
+            <p>Localizado no centro da plataforma elevada conhecida pelos muçulmanos como Haram al-Sharif e pelos judeus como Monte do Templo, o Domo da Rocha é o monumento arquitetônico islâmico mais antigo ainda preservado no mundo, concluído entre 691 e 692 d.C. durante o califado omíada de Abd al-Malik. Projetado com planta octogonal inspirada na tradição bizantina e coroado por uma cúpula dourada de vinte metros de diâmetro, o santuário protege a rocha associada tanto à tradição abraâmica quanto à ascensão noturna do profeta Maomé, exibindo um interior revestido por mármores, mosaicos vegetais e inscrições corânicas em escrita cúfica, enquanto suas fachadas externas ostentam azulejos otomanos restaurados no século XVI. Ao sul da mesma esplanada ergue-se a histórica Mesquita de Al-Aqsa, completando um dos conjuntos arquitetônicos mais significativos da história medieval.</p>
+            <hr>
+          </article>
+
+          <article class="card-turistico">
+            <h3>Basílica do Santo Sepulcro</h3>
+            <img src="https://i.ibb.co/KxshBGn1/IMG-3c4e8dcb-9385-4be0-b0b4-2217996696d8.jpg" alt="Fachada da Basílica do Santo Sepulcro">
+            <p>Edificada no interior do Bairro Cristão sobre os locais identificados pela tradição histórica como o Gólgota (Calvário) e o túmulo vazio de Jesus Cristo, a Basílica do Santo Sepulcro teve sua estrutura original consagrada no ano de 335 d.C. sob o patrocínio do imperador romano Constantino e de sua mãe, Helena. Após ser destruída pelos persas sassânidas em 614 e arrasada pelo califa fatímida Al-Hakim em 1009, a igreja adquiriu sua configuração arquitetônica atual no século XII, durante o período das Cruzadas, quando os dois locais sagrados foram integrados sob o mesmo teto. Hoje, o edifício é administrado conjuntamente por diferentes denominações cristãs históricas — como gregos ortodoxos, franciscanos católicos e armênios apostólicos — sob um acordo diplomático centenário conhecido como Status Quo.</p>
+            <hr>
+          </article>
+
+          <article class="card-turistico">
+            <h3>Monte das Oliveiras e Jardim do Getsêmani</h3>
+            <img src="https://i.ibb.co/3t15bM0/IMG-9e0c5182-5d50-4ec0-b54a-d25b27c60d10.jpg" alt="Vista do Monte das Oliveiras e Jardim do Getsêmani">
+            <p>Situada a leste da Cidade Velha e separada dela pelo Vale do Cédron, esta cadeia de colinas oferece a vista panorâmica mais célebre das muralhas e cúpulas de Jerusalém. Registros arqueológicos e históricos atestam que suas encostas abrigam há mais de três mil anos a mais antiga necrópole judaica em uso contínuo do mundo, contando com dezenas de milhares de sepulturas esculpidas na rocha. Em sua base encontra-se o Jardim do Getsêmani, onde sobrevivem oliveiras centenárias estudadas por institutos botânicos internacionais, ao lado da Basílica da Agonia (Igreja de Todas as Nações), projetada pelo arquiteto italiano Antonio Barluzzi e inaugurada em 1924 sobre ruínas bizantinas do século IV e cruzadas do século XII.</p>
+            <hr>
+          </article>
+
+          <article class="card-turistico">
+            <h3>Mercado Mahane Yehuda</h3>
+            <img src="https://i.ibb.co/6RcXHrf1/IMG-31e5ef65-1006-4f06-861a-c6e374cf29ff.webp" alt="Mercado Mahane Yehuda em Jerusalém">
+            <p>Localizado fora das muralhas na região central da cidade moderna, o Mercado Mahane Yehuda teve suas origens no final do século XIX, durante o período otomano, quando comerciantes locais começaram a comercializar produtos agrícolas ao longo da Estrada de Jafa para abastecer os novos bairros residenciais. Estruturado formalmente durante o Mandato Britânico na década de 1920, o espaço consolidou-se como o principal centro gastronômico e social da Jerusalém contemporânea, reunindo centenas de bancas de especiarias, panificações artesanais, frutas secas e cafés históricos que, ao entardecer, dão lugar a apresentações musicais e encontros culturais.</p>
+          </article>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- RODAPÉ -->
+  <footer id="contatos-jerusalem">
+    <div class="footer-grid">
+      <div class="footer-coluna">
+        <h4>Prefeitura de Jerusalém</h4>
+        <ul>
+          <li><strong>Órgão Oficial:</strong> Prefeitura Municipal de Jerusalém (Iriyat Yerushalayim)</li>
+          <li><strong>Central Telefônica Municipal:</strong> 106 (ligação local) ou +972 2-531-4600</li>
+          <li><strong>Telefone Internacional Geral:</strong> +972 2-629-6333</li>
+          <li><strong>Endereço Sede:</strong> Praça Safra 1, Jerusalém, Israel</li>
+          <li><strong>Plataforma Oficial:</strong> <a href="https://www.jerusalem.muni.il" target="_blank" rel="noopener">www.jerusalem.muni.il</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-coluna">
+        <h4>Turismo e Plataformas</h4>
+        <ul>
+          <li><strong>Portal Oficial de Turismo:</strong> <a href="https://www.itraveljerusalem.com" target="_blank" rel="noopener">iTravel Jerusalem</a></li>
+          <li><strong>Centro de Informações (Portão de Jafa):</strong> +972 2-627-1422</li>
+          <li><strong>Ministério do Turismo (Atendimento):</strong> +972 2-666-4200</li>
+          <li><strong>Museu Torre de Davi (Central):</strong> +972 2-626-5333</li>
+          <li><strong>Plataforma Museu de Israel:</strong> <a href="https://www.imj.org.il" target="_blank" rel="noopener">www.imj.org.il</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-coluna">
+        <h4>Emergência e Utilidade Pública</h4>
+        <ul>
+          <li><strong>Polícia de Jerusalém:</strong> 100 (ou +972 2-539-1111)</li>
+          <li><strong>Ambulância (Magen David Adom):</strong> 101</li>
+          <li><strong>Corpo de Bombeiros:</strong> 102</li>
+          <li><strong>Polícia Turística (Cidade Velha):</strong> +972 2-539-1254</li>
+          <li><strong>Informação de Transporte Público:</strong> *8787 (Central Nacional)</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-base">
+      <a href="#topo" class="btn-menu">Voltar ao Topo ↑</a>
+      <p><strong>Trabalho de HTML, CSS e JavaScript — Estruturado conforme diretrizes ABNT</strong></p>
+    </div>
+  </footer>
+
+  <!-- Botão flutuante para retornar ao topo -->
+  <a href="#topo" id="btn-topo-flutuante" class="btn-menu" title="Voltar ao topo">↑ Topo</a>
+
+  <!-- ==========================================================================
+       6. JAVASCRIPT
+       ========================================================================== -->
+  <script>
+    // 1. Curiosidades sobre Jerusalém
+    const curiosidades = [
+      "Todas as construções de Jerusalém devem ser revestidas com a tradicional 'Pedra de Jerusalém', uma lei urbana criada em 1918.",
+      "A Cidade Velha possui menos de 1 km², mas abriga locais sagrados fundamentais para o Judaísmo, Cristianismo e Islamismo.",
+      "O Túnel de Ezequias, escavado na rocha há mais de 2.700 anos, ainda permite que visitantes caminhem por suas águas.",
+      "Jerusalém possui mais de 2.000 sítios arqueológicos catalogados e mais de 60 museus.",
+      "A oliveira mais antiga do Jardim do Getsêmani possui mais de 900 anos comprovados por estudos científicos."
+    ];
+
+    function gerarCuriosidade() {
+      const elementoTexto = document.getElementById("texto-curiosidade");
+      const indiceAleatorio = Math.floor(Math.random() * curiosidades.length);
+      elementoTexto.textContent = curiosidades[indiceAleatorio];
+    }
+
+    // 2. Filtro em tempo real dos pontos turísticos
+    function filtrarPontosTuristicos() {
+      const termo = document.getElementById("filtro-turismo").value.toLowerCase();
+      const artigos = document.querySelectorAll(".card-turistico");
+
+      artigos.forEach(function(artigo) {
+        const conteudo = artigo.textContent.toLowerCase();
+        if (conteudo.includes(termo)) {
+          artigo.style.display = "block";
+        } else {
+          artigo.style.display = "none";
+        }
+      });
+    }
+
+    // 3. Relógio ao vivo atualizado segundo a segundo
+    function atualizarRelogioJerusalem() {
+      const agora = new Date();
+      const opcoes = {
+        timeZone: "Asia/Jerusalem",
+        hour: "2-digit",
+        minute: "2-digit",
+        second: "2-digit"
+      };
+      const horaFormatada = new Intl.DateTimeFormat("pt-BR", opcoes).format(agora);
+      document.getElementById("relogio-jerusalem").textContent = horaFormatada + " (Horário Local)";
+    }
+    setInterval(atualizarRelogioJerusalem, 1000);
+    atualizarRelogioJerusalem();
+
+    // 4. Barra de progresso de leitura e botão flutuante de topo
+    window.addEventListener("scroll", function() {
+      const scrollTop = document.documentElement.scrollTop || document.body.scrollTop;
+      const scrollHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+      const porcentagem = (scrollTop / scrollHeight) * 100;
+      document.getElementById("barra-progresso").style.width = porcentagem + "%";
+
+      const btnTopo = document.getElementById("btn-topo-flutuante");
+      if (scrollTop > 400) {
+        btnTopo.style.display = "inline-block";
+      } else {
+        btnTopo.style.display = "none";
+      }
+    });
+  </script>
+</body>
+</html>
